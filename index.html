@@ -1,0 +1,3861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY FASHION | Timeless Elegance & Classic E-Commerce</title>
+
+<!-- Classic Editorial Serif & Clean Sans-Serif Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS & CLASSIC EDITORIAL PALETTE
+   ========================================================================== */
+:root {
+    --charcoal: #181818;
+    --charcoal-soft: #2c2926;
+    --gold: #b08d57;
+    --gold-dark: #947341;
+    --ivory: #faf7f2;
+    --parchment: #f3ede2;
+    --white: #ffffff;
+    --border-classic: #e5dec9;
+    --text-muted: #6b645c;
+    --success: #2d6a4f;
+    --danger: #9e2a2b;
+    --shadow-soft: 0 10px 30px rgba(24, 24, 24, 0.05);
+    --shadow-hover: 0 16px 38px rgba(24, 24, 24, 0.11);
+    --header-h: 82px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo, .footer-logo, .serif {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* Touch-friendly minimum tap targets */
+button, a, select {
+    touch-action: manipulation;
+}
+
+/* ==========================================================================
+   2. ANNOUNCEMENT BAR & RESPONSIVE STICKY HEADER
+   ========================================================================== */
+.announcement-bar {
+    background: var(--charcoal);
+    color: var(--parchment);
+    text-align: center;
+    padding: 9px 4%;
+    font-size: clamp(9.5px, 1.8vw, 11px);
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.35);
+}
+
+.announcement-bar span {
+    color: var(--gold);
+    margin: 0 6px;
+}
+
+header {
+    height: var(--header-h);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(16px, 5vw, 64px);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    border-bottom: 1px solid var(--border-classic);
+    gap: 16px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border-classic);
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--charcoal);
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.menu-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.logo {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: clamp(2px, 0.4vw, 4px);
+    color: var(--charcoal);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.logo span, footer span {
+    color: var(--gold);
+}
+
+nav.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 26px);
+}
+
+nav.desktop-nav a {
+    text-decoration: none;
+    color: var(--charcoal);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    cursor: pointer;
+    padding: 8px 2px;
+    position: relative;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+nav.desktop-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+nav.desktop-nav a:hover,
+nav.desktop-nav a.active {
+    color: var(--gold);
+}
+
+nav.desktop-nav a:hover::after,
+nav.desktop-nav a.active::after {
+    width: 100%;
+}
+
+/* Header Action Buttons (Account, Wishlist, Cart) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--ivory);
+    border: 1px solid var(--border-classic);
+    color: var(--charcoal);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.header-action-btn:hover {
+    border-color: var(--gold);
+    background: var(--parchment);
+}
+
+.header-action-btn.logged-in {
+    background: var(--parchment);
+    border-color: var(--gold);
+}
+
+.badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    background: var(--charcoal);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.header-action-btn.cart-btn .badge-count {
+    background: var(--gold);
+}
+
+/* ==========================================================================
+   3. MOBILE SLIDE-OUT NAVIGATION DRAWER
+   ========================================================================== */
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 24, 0.65);
+    backdrop-filter: blur(3px);
+    z-index: 900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    height: 100dvh;
+    background: var(--ivory);
+    border-right: 1px solid var(--border-classic);
+    z-index: 950;
+    transform: translateX(-100%);
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.mobile-drawer.open {
+    transform: translateX(0);
+}
+
+.mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-classic);
+}
+
+.drawer-close {
+    width: 44px;
+    height: 44px;
+    background: var(--white);
+    border: 1px solid var(--border-classic);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 20px 0;
+}
+
+.mobile-nav-links a {
+    padding: 13px 14px;
+    text-decoration: none;
+    color: var(--charcoal);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(229, 222, 201, 0.5);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mobile-nav-links a:hover,
+.mobile-nav-links a.active {
+    background: var(--parchment);
+    color: var(--gold-dark);
+    padding-left: 20px;
+}
+
+.mobile-drawer-footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--border-classic);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ==========================================================================
+   4. PAGE TRANSITIONS & CLASSIC ORNAMENTS
+   ========================================================================== */
+.page {
+    display: none;
+    min-height: calc(100vh - 120px);
+    animation: fadeEditorial 0.4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeEditorial {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 12px auto;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.ornament::before,
+.ornament::after {
+    content: '';
+    width: 48px;
+    height: 1px;
+    background: var(--border-classic);
+}
+
+/* ==========================================================================
+   5. HERO SECTION (HOME)
+   ========================================================================== */
+.hero {
+    min-height: calc(100vh - 118px);
+    background:
+        linear-gradient(95deg, rgba(24, 24, 24, 0.85) 0%, rgba(24, 24, 24, 0.52) 55%, rgba(24, 24, 24, 0.24) 100%),
+        url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: clamp(36px, 7vw, 90px) clamp(20px, 8vw, 110px);
+    color: var(--white);
+}
+
+.hero-frame {
+    max-width: 680px;
+    width: 100%;
+    padding: clamp(26px, 5vw, 48px);
+    border: 1px solid rgba(229, 222, 201, 0.32);
+    background: rgba(24, 24, 24, 0.42);
+    backdrop-filter: blur(5px);
+}
+
+.tag {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 600;
+    line-height: 1.08;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #ebe5dc;
+    line-height: 1.85;
+    font-size: clamp(13.5px, 1.6vw, 15px);
+    max-width: 520px;
+    margin-bottom: 32px;
+    font-weight: 300;
+}
+
+.hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* ==========================================================================
+   6. BUTTONS & SHARED FORM CONTROLS
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 13px 28px;
+    background: var(--gold);
+    color: var(--white);
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.28s ease;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--white);
+}
+
+.btn-dark {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--white);
+}
+
+.btn-dark:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid var(--charcoal);
+}
+
+.btn-outline:hover {
+    background: var(--charcoal);
+    color: var(--white);
+}
+
+.btn-outline-light {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.btn-outline-light:hover {
+    background: var(--white);
+    color: var(--charcoal);
+    border-color: var(--white);
+}
+
+.btn-sm {
+    min-height: 38px;
+    padding: 8px 16px;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================================================
+   7. SECTIONS & HEADINGS
+   ========================================================================== */
+.section {
+    padding: clamp(48px, 7vw, 84px) clamp(16px, 6vw, 80px);
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: clamp(32px, 5vw, 48px);
+}
+
+.heading small {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.heading h2 {
+    font-size: clamp(34px, 4.8vw, 50px);
+    font-weight: 600;
+    margin-top: 8px;
+    color: var(--charcoal);
+    line-height: 1.15;
+}
+
+.heading p {
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-size: 14px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================================================
+   8. ABOUT PAGE
+   ========================================================================== */
+.about {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+    max-width: 1220px;
+    margin: 0 auto;
+}
+
+.about-img-wrap {
+    padding: 14px;
+    background: var(--white);
+    border: 1px solid var(--border-classic);
+    box-shadow: var(--shadow-soft);
+}
+
+.about img {
+    width: 100%;
+    height: clamp(320px, 45vw, 500px);
+    object-fit: cover;
+    display: block;
+}
+
+.about-text h2 {
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 600;
+    margin: 10px 0 20px;
+    line-height: 1.15;
+}
+
+.about-text p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 25px;
+    color: var(--gold-dark);
+    margin: 20px 0 26px;
+}
+
+/* ==========================================================================
+   9. PRODUCTS CATALOG, SEARCH, FILTERS, WISHLIST & SIZES
+   ========================================================================== */
+.category-panel {
+    background: var(--white);
+    padding: clamp(20px, 3vw, 28px);
+    margin: 0 auto 24px;
+    max-width: 1240px;
+    border: 1px solid var(--border-classic);
+    box-shadow: var(--shadow-soft);
+}
+
+.main-categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.category-btn {
+    border: 1px solid var(--gold);
+    background: var(--white);
+    color: var(--charcoal);
+    min-height: 44px;
+    padding: 10px 26px;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: all 0.25s ease;
+}
+
+.category-btn.active,
+.category-btn:hover {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--white);
+}
+
+.filter-controls-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 14px;
+    align-items: center;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-group label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.filter-group select,
+.filter-group input {
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-classic);
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-size: 13px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s ease;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+    border-color: var(--gold);
+    background: var(--white);
+}
+
+.product-note {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin: 0 auto 28px;
+    max-width: 720px;
+}
+
+/* Responsive Auto-Fit Grid: 1 col mobile -> 2 col tablet -> 3-4 col wide desktop */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: clamp(20px, 2.5vw, 30px);
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--border-classic);
+    padding: 14px 14px 22px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--gold);
+}
+
+.product-card[hidden] {
+    display: none !important;
+}
+
+/* Wishlist Heart Button */
+.wishlist-toggle {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--border-classic);
+    color: var(--charcoal);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.22s ease;
+}
+
+.wishlist-toggle:hover {
+    transform: scale(1.08);
+    border-color: var(--gold);
+}
+
+.wishlist-toggle.saved {
+    background: var(--charcoal);
+    color: #e63946;
+    border-color: var(--charcoal);
+}
+
+.product-img-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #f5f3ef;
+    cursor: zoom-in;
+    border: 1px solid #efe9dc;
+    aspect-ratio: 4 / 5;
+}
+
+.product-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-img-wrap:hover img {
+    transform: scale(1.06);
+}
+
+.zoom-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(24, 24, 24, 0.86);
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+}
+
+.product-img-wrap:hover .zoom-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.product-category-tag {
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 15px;
+}
+
+.product-card h3 {
+    font-size: 23px;
+    font-weight: 600;
+    margin: 5px 0 4px;
+    color: var(--charcoal);
+    line-height: 1.2;
+}
+
+.product-price {
+    color: var(--gold-dark);
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+/* Size Selector Pills */
+.size-selector-wrap {
+    margin: 4px 0 16px;
+}
+
+.size-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.size-options {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.size-btn {
+    min-width: 38px;
+    min-height: 36px;
+    padding: 0 9px;
+    border: 1px solid var(--border-classic);
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.size-btn:hover {
+    border-color: var(--gold);
+}
+
+.size-btn.selected {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--white);
+}
+
+.saree-size-note {
+    display: inline-block;
+    font-size: 12.5px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text-muted);
+    background: var(--ivory);
+    border: 1px dashed var(--border-classic);
+    padding: 7px 14px;
+    margin: 4px 0 16px;
+}
+
+.add-cart {
+    width: 100%;
+    min-height: 46px;
+    background: var(--charcoal);
+    color: var(--white);
+    border: 1px solid var(--charcoal);
+    padding: 12px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-cart:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+/* ==========================================================================
+   10. CUSTOMER ACCOUNT DASHBOARD & AUTH VIEW
+   ========================================================================== */
+.account-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 1px solid var(--border-classic);
+    box-shadow: var(--shadow-soft);
+}
+
+/* Auth Box (When Signed Out) */
+.auth-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+.auth-pane {
+    padding: clamp(28px, 4vw, 46px);
+}
+
+.auth-pane:first-child {
+    border-right: 1px solid var(--border-classic);
+    background: var(--ivory);
+}
+
+.auth-pane h3 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.auth-pane p.sub {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-classic);
+    background: var(--white);
+    color: var(--charcoal);
+    font-size: 13.5px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: var(--gold);
+}
+
+/* Signed-In Dashboard */
+.dashboard-header {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: clamp(24px, 4vw, 36px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.dashboard-user-info h3 {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 600;
+}
+
+.dashboard-user-info p {
+    color: #d6cfc5;
+    font-size: 13px;
+}
+
+.dashboard-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--parchment);
+    border-bottom: 1px solid var(--border-classic);
+}
+
+.dash-tab {
+    flex: 1 1 auto;
+    min-height: 50px;
+    padding: 14px 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.dash-tab.active,
+.dash-tab:hover {
+    background: var(--white);
+    color: var(--charcoal);
+    border-bottom-color: var(--gold);
+}
+
+.dash-panel {
+    display: none;
+    padding: clamp(24px, 4vw, 40px);
+}
+
+.dash-panel.active {
+    display: block;
+}
+
+/* Order History Cards */
+.order-card {
+    border: 1px solid var(--border-classic);
+    background: var(--ivory);
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.order-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-classic);
+    margin-bottom: 14px;
+}
+
+.order-id {
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+}
+
+.order-date {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    background: rgba(45, 106, 79, 0.12);
+    color: var(--success);
+    border: 1px solid rgba(45, 106, 79, 0.35);
+}
+
+.order-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.order-item-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: var(--charcoal-soft);
+}
+
+.order-card-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-classic);
+    font-size: 13px;
+}
+
+/* Wishlist Grid inside Dashboard */
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 20px;
+}
+
+.wishlist-item-card {
+    border: 1px solid var(--border-classic);
+    background: var(--ivory);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.wishlist-item-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 1px solid var(--border-classic);
+}
+
+.wishlist-item-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+}
+
+/* ==========================================================================
+   11. SLIDE-OUT CART DRAWER & FULL CART PAGE
+   ========================================================================== */
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(440px, 100vw);
+    height: 100dvh;
+    background: var(--ivory);
+    border-left: 1px solid var(--border-classic);
+    z-index: 980;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+}
+
+.cart-drawer.open {
+    transform: translateX(0);
+}
+
+.cart-drawer-header {
+    padding: 20px 24px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border-classic);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cart-drawer-header h3 {
+    font-size: 26px;
+}
+
+/* Free UK Shipping Progress Bar */
+.shipping-progress-wrap {
+    padding: 12px 24px;
+    background: var(--parchment);
+    border-bottom: 1px solid var(--border-classic);
+    font-size: 12px;
+    color: var(--charcoal);
+}
+
+.shipping-bar-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(24, 24, 24, 0.12);
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.shipping-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.35s ease;
+}
+
+.cart-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 24px;
+}
+
+.drawer-cart-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-classic);
+    align-items: center;
+}
+
+.drawer-cart-item img {
+    width: 68px;
+    height: 84px;
+    object-fit: cover;
+    border: 1px solid var(--border-classic);
+    flex-shrink: 0;
+}
+
+.drawer-item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.drawer-item-details h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-classic);
+    background: var(--white);
+    margin-top: 8px;
+}
+
+.qty-stepper button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--charcoal);
+}
+
+.qty-stepper button:hover {
+    background: var(--parchment);
+}
+
+.qty-stepper span {
+    min-width: 30px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.cart-drawer-footer {
+    padding: 20px 24px;
+    background: var(--white);
+    border-top: 1px solid var(--border-classic);
+}
+
+.promo-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.promo-row input {
+    flex: 1;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-classic);
+    background: var(--ivory);
+    font-size: 12.5px;
+    text-transform: uppercase;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.summary-line.total {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--charcoal);
+    padding-top: 8px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border-classic);
+}
+
+/* Full Cart Page Container */
+.cart-container {
+    background: var(--white);
+    padding: clamp(22px, 4vw, 40px);
+    max-width: 1000px;
+    margin: auto;
+    border: 1px solid var(--border-classic);
+    box-shadow: var(--shadow-soft);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-classic);
+    padding: 20px 0;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.cart-item-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1 1 260px;
+}
+
+.cart-item-left img {
+    width: 74px;
+    height: 92px;
+    object-fit: cover;
+    border: 1px solid var(--border-classic);
+}
+
+.cart-size-badge {
+    display: inline-block;
+    background: var(--parchment);
+    border: 1px solid var(--border-classic);
+    color: var(--charcoal);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    margin-left: 6px;
+}
+
+.remove-btn {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid #d8b4b4;
+    min-height: 38px;
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.remove-btn:hover {
+    background: var(--danger);
+    color: var(--white);
+    border-color: var(--danger);
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* ==========================================================================
+   12. CHECKOUT & LIGHTBOX MODALS
+   ========================================================================== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 24, 0.82);
+    backdrop-filter: blur(5px);
+    z-index: 1050;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(12px, 3vw, 24px);
+    animation: fadeBackdrop 0.25s ease;
+}
+
+.modal-backdrop.open {
+    display: flex;
+}
+
+@keyframes fadeBackdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.lightbox-modal {
+    background: var(--ivory);
+    border: 1px solid var(--border-classic);
+    max-width: 940px;
+    width: 100%;
+    max-height: 92dvh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+.checkout-modal {
+    background: var(--ivory);
+    border: 1px solid var(--border-classic);
+    max-width: 680px;
+    width: 100%;
+    max-height: 92dvh;
+    overflow-y: auto;
+    position: relative;
+    padding: clamp(24px, 4vw, 42px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    background: var(--white);
+    border: 1px solid var(--border-classic);
+    color: var(--charcoal);
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+    background: var(--charcoal);
+    color: var(--white);
+}
+
+.lightbox-image-pane {
+    background: var(--white);
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--border-classic);
+}
+
+.lightbox-image-pane img {
+    width: 100%;
+    max-height: 74dvh;
+    object-fit: contain;
+    display: block;
+}
+
+.lightbox-details-pane {
+    padding: clamp(26px, 4vw, 42px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lightbox-category {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.lightbox-title {
+    font-size: clamp(28px, 3.5vw, 36px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 10px;
+}
+
+.lightbox-price {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold-dark);
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-classic);
+}
+
+.lightbox-desc {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.lightbox-sizes {
+    margin-bottom: 24px;
+}
+
+.lightbox-sizes .size-options {
+    justify-content: flex-start;
+}
+
+/* ==========================================================================
+   13. BOOKINGS, OUR STYLE, CONTACT & FOOTER
+   ========================================================================== */
+.booking-container {
+    max-width: 680px;
+    background: var(--white);
+    padding: clamp(24px, 4vw, 42px);
+    margin: auto;
+    border: 1px solid var(--border-classic);
+    box-shadow: var(--shadow-soft);
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    min-height: 46px;
+    padding: 13px 15px;
+    border: 1px solid var(--border-classic);
+    background: var(--ivory);
+    font-size: 13.5px;
+    color: var(--charcoal);
+    outline: none;
+    width: 100%;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    border-color: var(--gold);
+    background: var(--white);
+}
+
+.booking-form textarea {
+    height: 115px;
+}
+
+.style-banner {
+    background: var(--charcoal);
+    color: var(--white);
+    text-align: center;
+    padding: clamp(56px, 8vw, 90px) 8%;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.35);
+}
+
+.style-banner h2 {
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 600;
+    margin: 14px 0 20px;
+}
+
+.style-banner p {
+    color: #d6cfc5;
+    line-height: 2;
+    max-width: 720px;
+    margin: auto;
+    font-weight: 300;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 26px;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.feature {
+    background: var(--white);
+    border: 1px solid var(--border-classic);
+    padding: 38px 26px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+}
+
+.feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.feature h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.85;
+}
+
+.contact-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 32px;
+    max-width: 1160px;
+    margin: auto;
+}
+
+.contact-box {
+    background: var(--white);
+    border: 1px solid var(--border-classic);
+    padding: clamp(24px, 4vw, 40px);
+    box-shadow: var(--shadow-soft);
+}
+
+.contact-box h3 {
+    font-size: 30px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-classic);
+}
+
+.contact-item {
+    margin-bottom: 22px;
+}
+
+.contact-item small {
+    color: var(--gold);
+    letter-spacing: 2.5px;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.contact-item p,
+.contact-item a {
+    color: var(--charcoal-soft);
+    text-decoration: none;
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.contact-item a:hover {
+    color: var(--gold);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    min-height: 46px;
+    padding: 13px 15px;
+    border: 1px solid var(--border-classic);
+    font-size: 13.5px;
+    outline: none;
+    background: var(--ivory);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--gold);
+    background: var(--white);
+}
+
+.contact-form textarea {
+    height: 130px;
+}
+
+footer {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 48px 6%;
+    text-align: center;
+    border-top: 2px solid var(--gold);
+}
+
+.footer-logo {
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #b8b0a4;
+    font-size: 12.5px;
+    line-height: 2;
+}
+
+/* ==========================================================================
+   14. TOAST NOTIFICATION
+   ========================================================================== */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: calc(100vw - 48px);
+    background: var(--charcoal);
+    color: var(--white);
+    border-left: 4px solid var(--gold);
+    padding: 14px 20px;
+    font-size: 13px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    z-index: 1200;
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   15. RESPONSIVE MEDIA QUERIES (TABLETS & PHONES)
+   ========================================================================== */
+@media (max-width: 1060px) {
+    nav.desktop-nav {
+        display: none;
+    }
+
+    .menu-btn {
+        display: inline-flex;
+    }
+
+    .auth-pane:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--border-classic);
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --header-h: 72px;
+    }
+
+    .header-action-btn .btn-label {
+        display: none;
+    }
+
+    .header-action-btn {
+        padding: 0 11px;
+    }
+
+    .zoom-badge {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .lightbox-image-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border-classic);
+    }
+
+    .lightbox-image-pane img {
+        max-height: 44dvh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BOUTIQUE ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+    Complimentary UK Delivery Over £75 <span>✦</span> Code <strong>WELCOME10</strong> for 10% Off <span>✦</span> Wembley Atelier
+</div>
+
+<!-- STICKY RESPONSIVE HEADER -->
+<header>
+    <div class="header-left">
+        <button class="menu-btn" type="button" onclick="openMobileNav()" aria-label="Open navigation menu">☰</button>
+        <div class="logo" onclick="showPage('home')">MY <span>FASHION</span></div>
+    </div>
+
+    <nav class="desktop-nav" id="desktop-nav">
+        <a class="active" data-page="home" onclick="showPage('home')">HOME</a>
+        <a data-page="about" onclick="showPage('about')">ABOUT</a>
+        <a data-page="products" onclick="showPage('products')">PRODUCTS</a>
+        <a data-page="contact" onclick="showPage('contact')">CONTACT</a>
+    </nav>
+
+    <div class="header-actions">
+        <button type="button" class="header-action-btn" id="header-signin-btn" onclick="openAccountSection('profile')" title="Client Sign In">
+            <span>👤</span>
+            <span class="btn-label">Sign In</span>
+        </button>
+
+        <button type="button" class="header-action-btn logged-in" id="header-account-btn" style="display: none;" onclick="openAccountSection('profile')" title="My Account">
+            <span>👤</span>
+            <span class="btn-label" id="header-account-label">My Account</span>
+        </button>
+
+        <button type="button" class="header-action-btn" id="header-signout-btn" style="display: none; border-color: #d8b4b4; color: var(--danger);" onclick="handleLogout()" title="Sign Out">
+            <span>↪</span>
+            <span class="btn-label">Sign Out</span>
+        </button>
+
+        <button type="button" class="header-action-btn" onclick="openAccountSection('wishlist')" title="Saved Wishlist">
+            <span>♡</span>
+            <span class="badge-count" id="header-wishlist-count">0</span>
+        </button>
+
+        <button type="button" class="header-action-btn cart-btn" onclick="openCartDrawer()" title="Shopping Bag">
+            <span>🛒</span>
+            <span class="btn-label">Bag</span>
+            <span class="badge-count" id="header-cart-count">0</span>
+        </button>
+    </div>
+</header>
+
+<!-- SHARED BACKDROP FOR DRAWERS -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeAllDrawers()"></div>
+
+<!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
+<aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <div>
+        <div class="mobile-drawer-header">
+            <div class="logo" style="font-size: 24px;" onclick="showPage('home'); closeAllDrawers();">MY <span>FASHION</span></div>
+            <button type="button" class="drawer-close" onclick="closeAllDrawers()" aria-label="Close navigation">&times;</button>
+        </div>
+
+        <nav class="mobile-nav-links" id="mobile-nav-links">
+            <a data-page="home" onclick="showPage('home'); closeAllDrawers();">HOME</a>
+            <a data-page="about" onclick="showPage('about'); closeAllDrawers();">ABOUT</a>
+            <a data-page="products" onclick="showPage('products'); closeAllDrawers();">PRODUCTS CATALOG</a>
+            <a data-page="contact" onclick="showPage('contact'); closeAllDrawers();">CONTACT</a>
+        </nav>
+    </div>
+
+    <div class="mobile-drawer-footer">
+        <button type="button" class="btn btn-dark" id="drawer-signin-btn" style="width: 100%;" onclick="openAccountSection('profile'); closeAllDrawers();">
+            👤 Sign In / Create Account
+        </button>
+        <button type="button" class="btn btn-dark" id="drawer-account-btn" style="width: 100%; display: none;" onclick="openAccountSection('profile'); closeAllDrawers();">
+            👤 <span id="drawer-account-label">My Account</span>
+        </button>
+        <button type="button" class="btn btn-outline" id="drawer-signout-btn" style="width: 100%; display: none; border-color: var(--danger); color: var(--danger);" onclick="handleLogout(); closeAllDrawers();">
+            ↪ Sign Out
+        </button>
+        <button type="button" class="btn btn-outline" style="width: 100%;" onclick="showPage('cart'); closeAllDrawers();">
+            🛒 View Full Shopping Bag (<span id="drawer-cart-count">0</span>)
+        </button>
+    </div>
+</aside>
+
+<!-- SLIDE-OUT SHOPPING CART DRAWER -->
+<aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Bag Drawer">
+    <div class="cart-drawer-header">
+        <h3>Shopping Bag</h3>
+        <button type="button" class="drawer-close" onclick="closeAllDrawers()" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="shipping-progress-wrap">
+        <div id="shipping-progress-text">Add £75.00 more for complimentary UK delivery.</div>
+        <div class="shipping-bar-track">
+            <div class="shipping-bar-fill" id="shipping-bar-fill"></div>
+        </div>
+    </div>
+
+    <div class="cart-drawer-body" id="drawer-cart-items"></div>
+
+    <div class="cart-drawer-footer">
+        <div class="promo-row">
+            <input type="text" id="drawer-promo-input" placeholder="Promo code (WELCOME10)">
+            <button type="button" class="btn btn-dark btn-sm" onclick="applyPromoCode('drawer-promo-input')">Apply</button>
+        </div>
+
+        <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="drawer-subtotal">£0.00</span>
+        </div>
+        <div class="summary-line" id="drawer-discount-row" style="display: none; color: var(--success);">
+            <span>Promo Discount (10%)</span>
+            <span id="drawer-discount">-£0.00</span>
+        </div>
+        <div class="summary-line">
+            <span>UK Standard Delivery</span>
+            <span id="drawer-shipping">£4.95</span>
+        </div>
+        <div class="summary-line total">
+            <span>Total</span>
+            <span id="drawer-total">£0.00</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="showPage('cart'); closeAllDrawers();">Full Bag</button>
+            <button type="button" class="btn btn-sm" onclick="openCheckoutModal()">Checkout →</button>
+        </div>
+    </div>
+</aside>
+
+
+<!-- ========================================================================
+     1. HOME PAGE
+     ======================================================================== -->
+<div id="home" class="page active">
+    <section class="hero">
+        <div class="hero-frame">
+            <div class="tag">CURATED ATELIER • WEMBLEY, LONDON</div>
+            <h1>Discover Your Own Timeless Style.</h1>
+            <p>
+                Fashion is more than what you wear—it is a quiet reflection of character and poise.
+                Explore refined Western silhouettes and heritage Indian ensembles with MY FASHION.
+            </p>
+            <div class="hero-cta-group">
+                <button class="btn" onclick="showPage('products')">
+                    EXPLORE COLLECTION →
+                </button>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<!-- ========================================================================
+     2. ABOUT PAGE
+     ======================================================================== -->
+<div id="about" class="page">
+    <section class="section">
+        <div class="about">
+            <div class="about-img-wrap">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85"
+                     alt="MY FASHION Boutique Interior"
+                     onerror="handleImageFallback(this, 'MY FASHION Boutique')">
+            </div>
+
+            <div class="about-text">
+                <div class="tag">OUR HERITAGE &amp; STORY</div>
+                <h2>Welcome to MY FASHION</h2>
+                <p>
+                    MY FASHION is a fashion house dedicated to classic refinement,
+                    individuality, and enduring quality. We believe that true style
+                    should feel effortless, dignified, and deeply personal.
+                </p>
+                <p>
+                    Our vision brings together timeless tailoring and contemporary
+                    craftsmanship—bridging tailored Western staples with rich,
+                    celebratory Indian wear.
+                </p>
+                <p>
+                    Led by Mohammad Yasir, MY FASHION curates pieces designed to inspire
+                    confidence for every occasion.
+                </p>
+                <div class="signature">— Mohammad Yasir, Founder</div>
+                <button class="btn" onclick="showPage('contact')">
+                    CONTACT OUR BOUTIQUE
+                </button>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<!-- ========================================================================
+     3. PRODUCTS CATALOG PAGE
+     ======================================================================== -->
+<div id="products" class="page">
+    <section class="section">
+        <div class="heading">
+            <small>CURATED CATALOGUE</small>
+            <h2>Our Collections</h2>
+            <div class="ornament">✦</div>
+            <p>Click any garment image to inspect in full detail, select your size, or save to your account wishlist.</p>
+        </div>
+
+        <div class="category-panel">
+            <div class="main-categories">
+                <button class="category-btn active" type="button" onclick="selectMainCategory('western',this)">WESTERN WEAR</button>
+                <button class="category-btn" type="button" onclick="selectMainCategory('indian',this)">INDIAN WEAR</button>
+            </div>
+
+            <div class="filter-controls-row">
+                <div class="filter-group">
+                    <label for="subcategory-filter">Shop by Category</label>
+                    <select id="subcategory-filter" onchange="filterProducts()">
+                        <option value="all">All Western Wear</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="product-search">Search Collection</label>
+                    <input type="search" id="product-search" placeholder="Search shirts, jeans, kurtas, sarees..." oninput="filterProducts()">
+                </div>
+            </div>
+        </div>
+
+        <p class="product-note">
+            All garments include tailored sizing except Sarees, which are crafted in One Size (Free Size).
+        </p>
+
+        <div class="product-grid" id="product-grid">
+
+            <!-- ================= WESTERN WEAR ================= -->
+            <div class="product-card" data-id="w-overshirt-01" data-main="western" data-subcategory="shirts" data-name="Relaxed Fit Overshirt" data-price="30.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-overshirt-01')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://images.jackjones.com/12306252/5137510/003/jackjones-jprwilliamsweatovershirtlsnoos-grey.jpg?v=74c566e5d0eadc9fd90101fa6700f859&format=auto&width=1100&quality=90&key=productTile_mainImage-WIDESCREEN&metadata=c2p&bg-color=%23f5f5f5&dpr=2"
+                             alt="Relaxed Fit Overshirt"
+                             onerror="handleImageFallback(this, 'Relaxed Fit Overshirt')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • Shirts</div>
+                    <h3>Relaxed Fit Overshirt</h3>
+                    <div class="product-price">£30.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+
+            <div class="product-card" data-id="w-overshirt-02" data-main="western" data-subcategory="shirts" data-name="Relaxed Fit Overshirt" data-price="30.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-overshirt-01')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://images.jackjones.com/12316372/5234178/001/jackjones-joraustincleancheckshirtlsaw26-blue.png?v=4c17748a6f07463acd83c7a5538a6673&format=auto&width=1100&quality=90&key=productTile_mainImage-WIDESCREEN&metadata=c2p&bg-color=%23f5f5f5&dpr=2"
+                             alt="Relaxed Fit Shirt"
+                             onerror="handleImageFallback(this, 'Relaxed Fit Overshirt')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • Shirts</div>
+                    <h3>Relaxed Fit Overshirt</h3>
+                    <div class="product-price">£25.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="w-overshirt-02" data-main="western" data-subcategory="shirts" data-name="Relaxed Fit Overshirt" data-price="30.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-overshirt-01')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://images.jackjones.com/12308323/5141843/003/r-d-d-royaldenimdivision-rddeltonhoundstoothovershirtl-s-grey.jpg?v=a5c6cbbfdfcc4c5862da9da68fef29a6&format=auto&width=1100&quality=90&key=productTile_mainImage-WIDESCREEN&metadata=c2p&bg-color=%23f5f5f5&dpr=2"
+                             alt="Relaxed Fit Shirt"
+                             onerror="handleImageFallback(this, 'Relaxed Fit Overshirt')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • Shirts</div>
+                    <h3>RDD Overshirt</h3>
+                    <div class="product-price">£34.99</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="w-jeans-loose-02" data-main="western" data-subcategory="jeans" data-name="Loose-Fit Denim Jeans" data-price="35.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-jeans-loose-02')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://images.jackjones.com/12290181/4919657/003/jackjones-jjieddiejjoriginalha562-blue.jpg?v=451171a1aeead5a154da81aab3bd4c75&format=auto&width=1100&quality=90&key=productTile_mainImage-WIDESCREEN&metadata=c2p&bg-color=%23f5f5f5&dpr=2"
+                             alt="Loose-Fit Denim Jeans"
+                             onerror="handleImageFallback(this, 'Loose-Fit Denim Jeans')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • Jeans</div>
+                    <h3>Loose-Fit Denim Jeans</h3>
+                    <div class="product-price">£35.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="waist"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="w-jeans-reg-03" data-main="western" data-subcategory="jeans" data-name="NOOS Regular Fit Jeans" data-price="20.25">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-jeans-reg-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://images.jackjones.com/12282669/4823560/003/jackjones-jjiclarkjjbasicsq223noos-blue.jpg?v=a499fd407319c686a69211ab9f3e56d8&format=auto&width=1100&quality=90&key=productTile_mainImage-WIDESCREEN&metadata=c2p&bg-color=%23f5f5f5&dpr=2"
+                             alt="NOOS Regular Fit Jeans"
+                             onerror="handleImageFallback(this, 'Regular Fit Jeans')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • Jeans</div>
+                    <h3>NOOS Regular Fit Jeans</h3>
+                    <div class="product-price">£20.25</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="waist"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="w-jeans-slim-04" data-main="western" data-subcategory="jeans" data-name="SQ 270 NOOS Slim Fit Jeans" data-price="20.25">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-jeans-slim-04')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://images.jackjones.com/12243595/4313219/003/jackjones-jjiglennjjoriginalsq270noos-black.jpg?v=cc9aceacd6a8c0936e1dc128b623ea04&format=auto&width=1100&quality=90&key=productTile_mainImage-WIDESCREEN&metadata=c2p&bg-color=%23f5f5f5&dpr=2"
+                             alt="SQ 270 NOOS Slim Fit Jeans"
+                             onerror="handleImageFallback(this, 'Slim Fit Black Jeans')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • Jeans</div>
+                    <h3>SQ 270 NOOS Slim Fit Jeans</h3>
+                    <div class="product-price">£20.25</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="waist"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="w-tshirt-05" data-main="western" data-subcategory="t-shirts" data-name="Classic Cotton T-Shirt" data-price="20.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-tshirt-05')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+                             alt="Classic Cotton T-Shirt"
+                             onerror="handleImageFallback(this, 'Classic Cotton T-Shirt')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • T-Shirts</div>
+                    <h3>Classic Cotton T-Shirt</h3>
+                    <div class="product-price">£20.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+
+            <div class="product-card" data-id="w-tshirt-05" data-main="western" data-subcategory="t-shirts" data-name="Classic Cotton T-Shirt" data-price="20.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-tshirt-05')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260512/w3R8/6a03245dfcb5bb61d2bcd68d/-473Wx593H-702723511-blue-MODEL.jpg"
+                             alt="Classic Cotton T-Shirt"
+                             onerror="handleImageFallback(this, 'Classic Cotton T-Shirt')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • T-Shirts</div>
+                    <h3>Men Regular Fit Polo T-Shirt</h3>
+                    <div class="product-price">£10.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+
+             <div class="product-card" data-id="w-tshirt-05" data-main="western" data-subcategory="t-shirts" data-name="Classic Cotton T-Shirt" data-price="20.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-tshirt-05')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260630/rZQv/6a43c5524ce68911e3e82081/-473Wx593H-443124411-brown-MODEL.jpg"
+                             alt="Classic Cotton T-Shirt"
+                             onerror="handleImageFallback(this, 'Classic Cotton T-Shirt')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • T-Shirts</div>
+                    <h3>Women Interlock Regular Fit Crew-Neck T-Shirt</h3>
+                    <div class="product-price">£8.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+
+            <div class="product-card" data-id="w-tshirt-05" data-main="western" data-subcategory="t-shirts" data-name="Classic Cotton T-Shirt" data-price="20.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-tshirt-05')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260119/DBC2/696e2244cbfa0d56087cec73/-473Wx593H-702768482-white-MODEL.jpg"
+                             alt="Classic Cotton T-Shirt"
+                             onerror="handleImageFallback(this, 'Classic Cotton T-Shirt')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • T-Shirts</div>
+                    <h3>Men Graphic Regular Fit T-shirt</h3>
+                    <div class="product-price">£10.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="w-tshirt-05" data-main="western" data-subcategory="t-shirts" data-name="Classic Cotton T-Shirt" data-price="20.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-tshirt-05')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260509/gLo5/69ff312bfcb5bb61d2b0b41f/-473Wx593H-700956164-olive-MODEL.jpg"
+                             alt="Classic Cotton T-Shirt"
+                             onerror="handleImageFallback(this, 'Classic Cotton T-Shirt')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • T-Shirts</div>
+                    <h3>Men Polo Collar T-shirt</h3>
+                    <div class="product-price">£10.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="w-tshirt-05" data-main="western" data-subcategory="t-shirts" data-name="Classic Cotton T-Shirt" data-price="20.00">
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('w-tshirt-05')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260228/u3a4/69a21f0f67bcd75393639f89/-473Wx593H-703057622-brown-MODEL.jpg"
+                             alt="Classic Cotton T-Shirt"
+                             onerror="handleImageFallback(this, 'Classic Cotton T-Shirt')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Western • T-Shirts</div>
+                    <h3>Men Typographic Oversized Fit T-Shirt</h3>
+                    <div class="product-price">£10.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+
+            <!-- ================= INDIAN WEAR ================= -->
+            <div class="product-card" data-id="i-kurta-01" data-main="indian" data-subcategory="kurta-sets" data-name="Traditional Embroidered Kurta" data-price="30.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-kurta-01')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260828/NFsz/6a9197fb22327c424176c855/-473Wx593H-703934405-maroon-MODEL.jpg"
+                             alt="Traditional Embroidered Kurta"
+                             onerror="handleImageFallback(this, 'Traditional Kurta')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • Kurta Sets</div>
+                    <h3>Women Embroidered Straight Kurta with Palazzos & Dupatta</h3>
+                    <div class="product-price">£30.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+             <div class="product-card" data-id="i-kurta-01" data-main="indian" data-subcategory="kurta-sets" data-name="Traditional Embroidered Kurta" data-price="30.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-kurta-01')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20261023/jfNi/6ada93a1018d001d4743a8d9/-473Wx593H-704254770-maroon-MODEL.jpg"
+                             alt="Traditional Embroidered Kurta"
+                             onerror="handleImageFallback(this, 'Traditional Kurta')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • Kurta Sets</div>
+                    <h3>Women Straight Kurta & Salwar Pants Set</h3>
+                    <div class="product-price">£22.99</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="i-kurtaset-02" data-main="indian" data-subcategory="kurtas" data-name="Royal Heritage Kurta Set" data-price="45.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-kurtaset-02')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260421/Nihx/69e7485814d0c2171985ec31/-473Wx593H-443118697-darkgreen-MODEL.jpg"
+                             alt="Women Embroidered Straight Kurta"
+                             onerror="handleImageFallback(this, 'Royal Heritage Kurta Set')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • kurtas</div>
+                    <h3>Women Embroidered Straight Kurta</h3>
+                    <div class="product-price">£10.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+              <div class="product-card" data-id="i-kurtaset-02" data-main="indian" data-subcategory="kurtas" data-name="Royal Heritage Kurta Set" data-price="45.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-kurtaset-02')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260514/Yuma/6a05823a14d0c21719dc162c/-473Wx593H-443118874-ltyellow-MODEL3.jpg"
+                             alt="Women Embroidered Straight Kurta"
+                             onerror="handleImageFallback(this, 'Royal Heritage Kurta Set')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • kurtas</div>
+                    <h3>Women Floral Print A-Line Kurta</h3>
+                    <div class="product-price">£10.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="standard"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <!-- SAREES: Strictly One Size / Free Size (no size buttons) -->
+            <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="sarees" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root/20250420/QJKz/6804216655340d4b4fe9594c/-473Wx593H-701418448-pink-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • Sarees</div>
+                    <h3>TraditIonal Kanjeevaram Artsilk Sare</h3>
+                    <div class="product-price">£50.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="saree"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="sarees" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260817/NrgK/6a8344885d467f347ad62993/-473Wx593H-703846833-violet-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • Sarees</div>
+                    <h3>Women Printed Saree with Blouse Piece</h3>
+                    <div class="product-price">£70.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="saree"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+             <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="sarees" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260921/p6ug/6ab1233d018d001d47a70457/-473Wx593H-704083390-blue-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • Sarees</div>
+                    <h3>Women Pure Banarasi Silk Saree</h3>
+                    <div class="product-price">£30.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="saree"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+              <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="sarees" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260806/Zrni/6a746efd5d467f347aaee4f8/-473Wx593H-703797138-pink-MODEL4.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • Sarees</div>
+                    <h3>Women Banarasi Silk Saree with Contrast Pallu</h3>
+                    <div class="product-price">£90.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="saree"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+               <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="sarees" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260806/Zrni/6a746efd5d467f347aaee4f8/-473Wx593H-703797138-pink-MODEL4.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • Sarees</div>
+                    <h3>Women Banarasi Silk Saree with Contrast Pallu</h3>
+                    <div class="product-price">£90.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="saree"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="Lehengas" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260508/dRyT/69fe1b4614d0c21719c85b9a/-473Wx593H-703428750-pink-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • lehengas</div>
+                    <h3>WWomen Floral Print Flared Lehanga with Choli & Dupatta</h3>
+                    <div class="product-price">£20.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="lehengas"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+             <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="Lehengas" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root/20241007/xoV4/6702e718f9b8ef490b9ddcc7/-473Wx593H-700540933-grey-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • lehengas</div>
+                    <h3>Women Lehenga Choli Set with Dupatta</h3>
+                    <div class="product-price">£40.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="lehengas"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="Lehengas" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260928/V51m/6aba9358fae877550860eda1/-473Wx593H-704141526-pink-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • lehengas</div>
+                    <h3>Women Embellished Flared Lehenga Choli with Dupatta</h3>
+                    <div class="product-price">£60.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="lehengas"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+             <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="Lehengas" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260830/5Oup/6a9368b6e9363738965475a3/-473Wx593H-703941590-brown-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • lehengas</div>
+                    <h3>Women Embroidered Flared Lehenga Choli Set</h3>
+                    <div class="product-price">£45.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="lehengas"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="Lehengas" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root/20240906/BWHO/66db158a1d763220facc0c92/-473Wx593H-700382508-brown-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • lehengas</div>
+                    <h3>Women Embellished Flared Lehenga Choli Set</h3>
+                    <div class="product-price">£50.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="lehengas"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="jeckets" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260606/ZpOV/6a2354edfcb5bb61d20f5876/-473Wx593H-703534780-cream-MODEL3.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • lehengas</div>
+                    <h3>Men Regular Fit Nehru Jacket</h3>
+                    <div class="product-price">£30.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="Jacket"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+             <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="jeckets" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20261104/n8XT/6aeb204e018d001d4776bac8/-473Wx593H-466687746-black-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • lehengas</div>
+                    <h3>Men Texture Jacket</h3>
+                    <div class="product-price">£35.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="Jacket"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+             <div class="product-card" data-id="i-saree-03" data-main="indian" data-subcategory="jeckets" data-name="Elegant Silk-Blend Saree" data-price="50.00" hidden>
+                <button type="button" class="wishlist-toggle" onclick="toggleWishlist('i-saree-03')" aria-label="Save to wishlist">♡</button>
+                <div>
+                    <div class="product-img-wrap" onclick="openLightbox(this)">
+                        <img src="https://assets-jiocdn.ajio.com/medias/sys_master/root1/20261104/n8XT/6aeb204e018d001d4776bac8/-473Wx593H-466687746-black-MODEL.jpg"
+                             alt="Elegant Silk-Blend Saree"
+                             onerror="handleImageFallback(this, 'Elegant Silk-Blend Saree')">
+                        <span class="zoom-badge">🔍 Enlarge</span>
+                    </div>
+                    <div class="product-category-tag">Indian • lehengas</div>
+                    <h3>Men Texture Jacket</h3>
+                    <div class="product-price">£35.00</div>
+                </div>
+                <div>
+                    <div class="size-selector-wrap" data-size-type="Jacket"></div>
+                    <button class="add-cart" onclick="addCardToCart(this)">ADD TO CART</button>
+                </div>
+            </div>
+
+
+
+
+
+
+        </div>
+    </section>
+</div>
+
+
+<!-- ========================================================================
+     4. CUSTOMER ACCOUNT PAGE (SIGN IN / REGISTER / PROFILE / ORDERS / WISHLIST)
+     ======================================================================== -->
+<div id="account" class="page">
+    <section class="section">
+        <div class="heading">
+            <small>PRIVATE CLIENT PORTAL</small>
+            <h2>My Account</h2>
+            <div class="ornament">✦</div>
+            <p>Manage your personal details, review past orders, and access your saved wishlist.</p>
+        </div>
+
+        <div class="account-shell">
+            <!-- VIEW A: LOGGED-OUT SIGN IN & CREATE ACCOUNT -->
+            <div id="account-auth-view">
+                <div class="auth-grid">
+                    <!-- Sign In Form -->
+                    <div class="auth-pane">
+                        <h3>Client Sign In</h3>
+                        <p class="sub">Welcome back. Enter your credentials to access your atelier profile.</p>
+
+                        <form class="form-stack" onsubmit="handleLogin(event)">
+                            <div class="form-field">
+                                <label for="login-email">Email Address</label>
+                                <input type="email" id="login-email" placeholder="client@example.co.uk" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" placeholder="••••••••" required>
+                            </div>
+                            <button type="submit" class="btn">SIGN IN TO ACCOUNT →</button>
+                        </form>
+                    </div>
+
+                    <!-- Create Account Form -->
+                    <div class="auth-pane">
+                        <h3>Create an Account</h3>
+                        <p class="sub">Register for faster checkout, saved measurements, and order tracking.</p>
+
+                        <form class="form-stack" onsubmit="handleRegister(event)">
+                            <div class="form-field">
+                                <label for="reg-name">Full Name</label>
+                                <input type="text" id="reg-name" placeholder="Amina Khan" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="reg-email">Email Address</label>
+                                <input type="email" id="reg-email" placeholder="amina@example.co.uk" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="reg-phone">Phone Number</label>
+                                <input type="tel" id="reg-phone" placeholder="+44 7700 900123" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="reg-password">Create Password</label>
+                                <input type="password" id="reg-password" minlength="4" placeholder="Minimum 8 characters" required>
+                            </div>
+                            <button type="submit" class="btn btn-dark">CREATE ACCOUNT →</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW B: LOGGED-IN CLIENT DASHBOARD -->
+            <div id="account-dashboard-view" style="display: none;">
+                <div class="dashboard-header">
+                    <div class="dashboard-user-info">
+                        <h3 id="dash-greeting">Welcome back, Client</h3>
+                        <p id="dash-email-sub">client@example.co.uk</p>
+                    </div>
+                    <button type="button" class="btn btn-outline-light btn-sm" onclick="handleLogout()">Sign Out</button>
+                </div>
+
+                <div class="dashboard-tabs">
+                    <button type="button" class="dash-tab active" data-tab="profile" onclick="switchDashboardTab('profile')">Profile &amp; Address</button>
+                    <button type="button" class="dash-tab" data-tab="orders" onclick="switchDashboardTab('orders')">Order History (<span id="dash-orders-count">0</span>)</button>
+                    <button type="button" class="dash-tab" data-tab="wishlist" onclick="switchDashboardTab('wishlist')">Saved Wishlist (<span id="dash-wishlist-count">0</span>)</button>
+                </div>
+
+                <!-- Tab 1: Profile & Saved Shipping -->
+                <div class="dash-panel active" id="dash-panel-profile">
+                    <h3 style="font-size: 28px; margin-bottom: 18px;">Personal &amp; Shipping Details</h3>
+                    <form class="form-stack" style="max-width: 620px;" onsubmit="saveProfileChanges(event)">
+                        <div class="form-field">
+                            <label for="prof-name">Full Name</label>
+                            <input type="text" id="prof-name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="prof-email">Email Address</label>
+                            <input type="email" id="prof-email" readonly style="background: var(--ivory); color: var(--text-muted);">
+                        </div>
+                        <div class="form-field">
+                            <label for="prof-phone">Phone Number</label>
+                            <input type="tel" id="prof-phone" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="prof-address">Default UK / International Shipping Address</label>
+                            <textarea id="prof-address" rows="3" required></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn">SAVE PROFILE DETAILS</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tab 2: Order History -->
+                <div class="dash-panel" id="dash-panel-orders">
+                    <h3 style="font-size: 28px; margin-bottom: 18px;">Your Order History</h3>
+                    <div id="orders-history-list"></div>
+                </div>
+
+                <!-- Tab 3: Saved Wishlist -->
+                <div class="dash-panel" id="dash-panel-wishlist">
+                    <h3 style="font-size: 28px; margin-bottom: 18px;">Saved Wishlist Pieces</h3>
+                    <div id="wishlist-items-grid" class="wishlist-grid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<!-- ========================================================================
+     5. FULL SHOPPING CART PAGE
+     ======================================================================== -->
+<div id="cart" class="page">
+    <section class="section">
+        <div class="heading">
+            <small>YOUR SHOPPING BAG</small>
+            <h2>My Shopping Cart 🛒</h2>
+            <div class="ornament">✦</div>
+            <p>Review your selected garments and sizes before completing your order.</p>
+        </div>
+
+        <div class="cart-container">
+            <div id="cart-items" class="empty-cart">
+                Your shopping bag is currently empty.
+            </div>
+
+            <div id="full-cart-summary" style="display: none; margin-top: 26px;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end;">
+                    <div style="flex: 1 1 280px; max-width: 380px;">
+                        <label style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 6px;">Have a Promo Code?</label>
+                        <div class="promo-row" style="margin-bottom: 0;">
+                            <input type="text" id="page-promo-input" placeholder="Enter WELCOME10">
+                            <button type="button" class="btn btn-dark btn-sm" onclick="applyPromoCode('page-promo-input')">Apply</button>
+                        </div>
+                    </div>
+
+                    <div style="flex: 1 1 280px; max-width: 360px; margin-left: auto;">
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span id="page-subtotal">£0.00</span>
+                        </div>
+                        <div class="summary-line" id="page-discount-row" style="display: none; color: var(--success);">
+                            <span>Promo Discount (10%)</span>
+                            <span id="page-discount">-£0.00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>UK Standard Shipping</span>
+                            <span id="page-shipping">£4.95</span>
+                        </div>
+                        <div class="summary-line total">
+                            <span>Order Total</span>
+                            <span id="cart-total">£0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border-classic);">
+                    <button type="button" class="btn btn-outline" onclick="showPage('products')">← Continue Shopping</button>
+                    <button type="button" class="btn" onclick="openCheckoutModal()">PROCEED TO CHECKOUT →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+
+
+
+<!-- ========================================================================
+     8. CONTACT PAGE
+     ======================================================================== -->
+<div id="contact" class="page">
+    <section class="section">
+        <div class="heading">
+            <small>GET IN TOUCH</small>
+            <h2>Contact MY FASHION</h2>
+            <div class="ornament">✦</div>
+            <p>We welcome your enquiries and private appointment requests.</p>
+        </div>
+
+        <div class="contact-wrap">
+            <div class="contact-box">
+                <h3>Boutique Information</h3>
+
+                <div class="contact-item">
+                    <small>BUSINESS OWNER</small>
+                    <p>Mohammad Yasir</p>
+                </div>
+
+                <div class="contact-item">
+                    <small>PHONE NUMBER</small>
+                    <p>
+                        <a href="tel:+447498330499">+44 7498 330499</a>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <small>EMAIL ADDRESS</small>
+                    <p>
+                        <a href="mailto:Mohammadyasir14589@yahoo.com">Mohammadyasir14589@yahoo.com</a>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <small>BOUTIQUE ADDRESS</small>
+                    <p>
+                        534 Kings Drive<br>
+                        Wembley, HA9 9JD<br>
+                        United Kingdom
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <h3>Send Us a Message</h3>
+
+                <form class="contact-form"
+                      action="mailto:Mohammadyasir14589@yahoo.com"
+                      method="post"
+                      enctype="text/plain">
+                    <input type="text" name="Name" placeholder="Your Name" required>
+                    <input type="email" name="Email" placeholder="Your Email" required>
+                    <input type="text" name="Subject" placeholder="Subject">
+                    <textarea name="Message" placeholder="Write your message here..." required></textarea>
+                    <button type="submit" class="btn">
+                        SEND MESSAGE →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<!-- ========================================================================
+     FOOTER
+     ======================================================================== -->
+<footer>
+    <div class="footer-logo">MY <span>FASHION</span></div>
+    <p>Style • Elegance • Confidence</p>
+    <p>534 Kings Drive, Wembley, HA9 9JD, United Kingdom</p>
+    <p>© 2026 MY FASHION. All Rights Reserved.</p>
+</footer>
+
+
+<!-- ========================================================================
+     ENLARGED PRODUCT IMAGE LIGHTBOX / QUICK-VIEW MODAL
+     ======================================================================== -->
+<div class="modal-backdrop" id="product-lightbox" onclick="closeModalOnBackdrop(event, 'product-lightbox')" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-modal">
+        <button class="modal-close" type="button" onclick="closeModal('product-lightbox')" aria-label="Close enlarged view">&times;</button>
+
+        <div class="lightbox-image-pane">
+            <img id="lightbox-img" src="" alt="Enlarged garment view">
+        </div>
+
+        <div class="lightbox-details-pane">
+            <div class="lightbox-category" id="lightbox-category">COLLECTION</div>
+            <h2 class="lightbox-title" id="lightbox-title">Product Title</h2>
+            <div class="lightbox-price" id="lightbox-price">£0.00</div>
+            <p class="lightbox-desc" id="lightbox-desc">
+                Crafted for timeless comfort and refined presentation. Available for immediate online dispatch or private fitting at our Wembley showroom.
+            </p>
+
+            <div class="lightbox-sizes" id="lightbox-sizes-container"></div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <button class="btn" style="flex: 1;" type="button" onclick="addFromLightbox()">
+                    ADD TO SHOPPING BAG →
+                </button>
+                <button class="btn btn-outline" type="button" id="lightbox-wishlist-btn" onclick="toggleWishlistFromLightbox()">
+                    ♡ Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ========================================================================
+     INTERACTIVE CHECKOUT & RECEIPT MODAL
+     ======================================================================== -->
+<div class="modal-backdrop" id="checkout-modal" onclick="closeModalOnBackdrop(event, 'checkout-modal')" role="dialog" aria-modal="true" aria-labelledby="checkout-heading">
+    <div class="checkout-modal">
+        <button class="modal-close" type="button" onclick="closeModal('checkout-modal')" aria-label="Close checkout">&times;</button>
+
+        <!-- Step 1: Shipping & Order Form -->
+        <div id="checkout-form-step">
+            <div class="tag" style="margin-bottom: 6px;">SECURE ATELIER CHECKOUT</div>
+            <h2 id="checkout-heading" style="font-size: 34px; margin-bottom: 8px;">Complete Your Order</h2>
+            <p id="checkout-account-hint" style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;"></p>
+
+            <form class="form-stack" onsubmit="submitOrder(event)">
+                <div class="form-field">
+                    <label for="chk-name">Recipient Full Name</label>
+                    <input type="text" id="chk-name" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                    <div class="form-field">
+                        <label for="chk-email">Email Address</label>
+                        <input type="email" id="chk-email" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="chk-phone">Contact Phone</label>
+                        <input type="tel" id="chk-phone" required>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="chk-address">Delivery Address &amp; Postcode</label>
+                    <textarea id="chk-address" rows="2" required></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="chk-payment">Payment Method</label>
+                    <select id="chk-payment">
+                        <option value="Card Payment on Dispatch">Card Payment / Bank Transfer</option>
+                        <option value="Pay on Collection (Wembley Boutique)">Pay on Collection (Wembley Boutique)</option>
+                    </select>
+                </div>
+
+                <div style="background: var(--parchment); border: 1px solid var(--border-classic); padding: 14px 16px; margin-top: 4px;">
+                    <div class="summary-line">
+                        <span>Items (<span id="chk-item-count">0</span>)</span>
+                        <span id="chk-subtotal">£0.00</span>
+                    </div>
+                    <div class="summary-line" id="chk-discount-line" style="display: none; color: var(--success);">
+                        <span>Promo Discount</span>
+                        <span id="chk-discount">-£0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Delivery</span>
+                        <span id="chk-shipping">£4.95</span>
+                    </div>
+                    <div class="summary-line total" style="margin-bottom: 0;">
+                        <span>Amount Payable</span>
+                        <span id="chk-total">£0.00</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 6px;">
+                    PLACE ORDER NOW →
+                </button>
+            </form>
+        </div>
+
+        <!-- Step 2: Order Confirmation Receipt -->
+        <div id="checkout-receipt-step" style="display: none; text-align: center; padding: 12px 0;">
+            <div style="font-size: 42px; color: var(--success); margin-bottom: 8px;">✓</div>
+            <div class="tag">ORDER CONFIRMED</div>
+            <h2 style="font-size: 36px; margin-bottom: 8px;">Thank You for Your Order</h2>
+            <p style="color: var(--text-muted); font-size: 13.5px; margin-bottom: 20px;">
+                Reference: <strong id="receipt-order-id" style="color: var(--charcoal);">MF-000000</strong>
+            </p>
+
+            <div id="receipt-summary-box" style="text-align: left; background: var(--white); border: 1px solid var(--border-classic); padding: 18px; margin-bottom: 22px; font-size: 13px;"></div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+                <button type="button" class="btn btn-dark" id="receipt-email-btn">
+                    ✉ Email Copy to Boutique
+                </button>
+                <button type="button" class="btn" onclick="viewOrdersAfterCheckout()">
+                    View in My Account →
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NON-BLOCKING CLASSIC TOAST NOTIFICATION -->
+<div class="toast" id="toast-notification" role="status" aria-live="polite"></div>
+
+
+<script>
+/* ==========================================================================
+   1. CONFIGURATION, STORAGE KEYS & STATE
+   ========================================================================== */
+const STORAGE_KEYS = {
+    USERS: 'myfashion_users_v1',
+    CURRENT_USER: 'myfashion_current_user_v1',
+    CART: 'myfashion_cart_v1',
+    PROMO: 'myfashion_promo_v1'
+};
+
+const FREE_SHIPPING_THRESHOLD = 75.00;
+const STANDARD_SHIPPING_FEE = 4.95;
+
+const SIZE_CONFIG = {
+    standard: {
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        defaultSize: 'M',
+        label: 'Select Size'
+    },
+    waist: {
+        sizes: ['28', '30', '32', '34', '36'],
+        defaultSize: '32',
+        label: 'Select Waist Size (in)'
+    },
+    saree: {
+        sizes: [],
+        defaultSize: 'One Size',
+        label: 'One Size (Free Size / Unstitched Blouse)'
+    }
+};
+
+const productSubcategories = {
+    western: [
+        ['shirts', 'Shirts'],
+        ['jeans', 'Jeans'],
+        ['t-shirts', 'T-Shirts'],
+        ['western-tops', 'Western Tops'],
+        ['trousers', 'Trousers'],
+        ['jackets', 'Jackets'],
+        ['dresses', 'Dresses']
+    ],
+    indian: [
+        ['kurtas', 'Kurtas'],
+        ['kurta-sets', 'Kurta Sets'],
+        ['sarees', 'Sarees'],
+        ['salwar-suits', 'Salwar Suits'],
+        ['lehengas', 'Lehengas'],
+        ['ethnic-gowns', 'Ethnic Gowns'],
+        ['dupattas', 'Dupattas'],
+        ['ethnic-jackets', 'Ethnic Jackets'],
+        ['festive-wear', 'Festive Wear']
+    ]
+};
+
+let activeMainCategory = 'western';
+let activeLightboxCard = null;
+let toastTimer = null;
+let pendingCheckoutAfterAuth = false;
+
+let usersDB = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+let currentUserEmail = localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || null;
+let cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || '[]');
+let appliedPromo = localStorage.getItem(STORAGE_KEYS.PROMO) || '';
+
+/* ==========================================================================
+   2. USER ACCOUNTS SYSTEM (REGISTER, LOGIN, DEMO, PROFILE, WISHLIST, ORDERS)
+   ========================================================================== */
+function getCurrentUser() {
+    if (!currentUserEmail) return null;
+    return usersDB.find(u => u.email.toLowerCase() === currentUserEmail.toLowerCase()) || null;
+}
+
+function saveUsersDB() {
+    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(usersDB));
+}
+
+function handleRegister(event) {
+    event.preventDefault();
+    const name = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim().toLowerCase();
+    const phone = document.getElementById('reg-phone').value.trim();
+    const address = document.getElementById('reg-address').value.trim();
+    const password = document.getElementById('reg-password').value;
+
+    if (usersDB.some(u => u.email === email)) {
+        showToast('An account with this email already exists. Please sign in.');
+        return;
+    }
+
+    const newUser = {
+        name,
+        email,
+        phone,
+        address,
+        password,
+        wishlist: [],
+        orders: []
+    };
+
+    usersDB.push(newUser);
+    saveUsersDB();
+
+    currentUserEmail = email;
+    localStorage.setItem(STORAGE_KEYS.CURRENT_USER, email);
+
+    event.target.reset();
+    syncAccountUI();
+    showToast(`Welcome to MY FASHION, ${name.split(' ')[0]}!`);
+
+    if (pendingCheckoutAfterAuth) {
+        pendingCheckoutAfterAuth = false;
+        openCheckoutModal();
+    }
+}
+
+function handleLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById('login-email').value.trim().toLowerCase();
+    const password = document.getElementById('login-password').value;
+
+    const user = usersDB.find(u => u.email === email && u.password === password);
+    if (!user) {
+        showToast('Invalid email or password. Please try again or create a new account.');
+        return;
+    }
+
+    currentUserEmail = user.email;
+    localStorage.setItem(STORAGE_KEYS.CURRENT_USER, user.email);
+    event.target.reset();
+    syncAccountUI();
+    showToast(`Signed in as ${user.name}.`);
+
+    if (pendingCheckoutAfterAuth) {
+        pendingCheckoutAfterAuth = false;
+        openCheckoutModal();
+    }
+}
+
+function handleLogout() {
+    currentUserEmail = null;
+    pendingCheckoutAfterAuth = false;
+    localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+    syncAccountUI();
+    showToast('You have been signed out.');
+}
+
+function saveProfileChanges(event) {
+    event.preventDefault();
+    const user = getCurrentUser();
+    if (!user) return;
+
+    user.name = document.getElementById('prof-name').value.trim();
+    user.phone = document.getElementById('prof-phone').value.trim();
+    user.address = document.getElementById('prof-address').value.trim();
+
+    saveUsersDB();
+    syncAccountUI();
+    showToast('Your profile and shipping address have been updated.');
+}
+
+function openAccountSection(tabName = 'profile') {
+    showPage('account');
+    if (getCurrentUser()) {
+        switchDashboardTab(tabName);
+    }
+}
+
+function switchDashboardTab(tabName) {
+    document.querySelectorAll('.dash-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.dash-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `dash-panel-${tabName}`);
+    });
+}
+
+function syncAccountUI() {
+    const user = getCurrentUser();
+    const headerSignInBtn = document.getElementById('header-signin-btn');
+    const headerAccountBtn = document.getElementById('header-account-btn');
+    const headerSignOutBtn = document.getElementById('header-signout-btn');
+    const headerLabel = document.getElementById('header-account-label');
+
+    const drawerSignInBtn = document.getElementById('drawer-signin-btn');
+    const drawerAccountBtn = document.getElementById('drawer-account-btn');
+    const drawerSignOutBtn = document.getElementById('drawer-signout-btn');
+    const drawerLabel = document.getElementById('drawer-account-label');
+
+    const wishBadge = document.getElementById('header-wishlist-count');
+
+    const authView = document.getElementById('account-auth-view');
+    const dashView = document.getElementById('account-dashboard-view');
+
+    if (user) {
+        const firstName = user.name.split(' ')[0];
+        headerSignInBtn.style.display = 'none';
+        headerAccountBtn.style.display = 'inline-flex';
+        headerSignOutBtn.style.display = 'inline-flex';
+        headerLabel.textContent = `My Account (${firstName})`;
+
+        drawerSignInBtn.style.display = 'none';
+        drawerAccountBtn.style.display = 'inline-flex';
+        drawerSignOutBtn.style.display = 'inline-flex';
+        drawerLabel.textContent = `My Account (${firstName})`;
+
+        wishBadge.textContent = user.wishlist.length;
+
+        authView.style.display = 'none';
+        dashView.style.display = 'block';
+
+        document.getElementById('dash-greeting').textContent = `Welcome back, ${user.name}`;
+        document.getElementById('dash-email-sub').textContent = `${user.email} • ${user.phone}`;
+        document.getElementById('prof-name').value = user.name;
+        document.getElementById('prof-email').value = user.email;
+        document.getElementById('prof-phone').value = user.phone;
+        document.getElementById('prof-address').value = user.address;
+
+        document.getElementById('dash-orders-count').textContent = user.orders.length;
+        document.getElementById('dash-wishlist-count').textContent = user.wishlist.length;
+
+        renderOrderHistory(user);
+        renderWishlistGrid(user);
+    } else {
+        headerSignInBtn.style.display = 'inline-flex';
+        headerAccountBtn.style.display = 'none';
+        headerSignOutBtn.style.display = 'none';
+
+        drawerSignInBtn.style.display = 'inline-flex';
+        drawerAccountBtn.style.display = 'none';
+        drawerSignOutBtn.style.display = 'none';
+
+        wishBadge.textContent = '0';
+
+        authView.style.display = 'block';
+        dashView.style.display = 'none';
+    }
+
+    syncProductCardWishlistHearts();
+}
+
+function renderOrderHistory(user) {
+    const container = document.getElementById('orders-history-list');
+    if (!user.orders || user.orders.length === 0) {
+        container.innerHTML = `
+            <div class="empty-cart">
+                You have not placed any orders yet. Explore our collection to place your first order.
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = user.orders.slice().reverse().map(order => `
+        <div class="order-card">
+            <div class="order-card-top">
+                <div>
+                    <div class="order-id">Order #${order.id}</div>
+                    <div class="order-date">Placed on ${order.date} • ${order.paymentMethod || 'Standard Order'}</div>
+                </div>
+                <span class="status-badge">${order.status}</span>
+            </div>
+
+            <div class="order-items-list">
+                ${order.items.map(it => `
+                    <div class="order-item-row">
+                        <span>${it.name} <strong>(${it.size})</strong> × ${it.quantity}</span>
+                        <span>£${(it.price * it.quantity).toFixed(2)}</span>
+                    </div>
+                `).join('')}
+            </div>
+
+            <div class="order-card-bottom">
+                <span style="color: var(--text-muted);">Deliver to: ${order.shippingAddress}</span>
+                <strong style="font-size: 16px;">Total Paid: £${Number(order.total).toFixed(2)}</strong>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderWishlistGrid(user) {
+    const container = document.getElementById('wishlist-items-grid');
+    if (!user.wishlist || user.wishlist.length === 0) {
+        container.innerHTML = `
+            <div class="empty-cart" style="grid-column: 1 / -1;">
+                Your wishlist is empty. Tap the heart icon on any garment to save it here.
+            </div>
+        `;
+        return;
+    }
+
+    const cardsHtml = user.wishlist.map(prodId => {
+        const card = document.querySelector(`.product-card[data-id="${prodId}"]`);
+        if (!card) return '';
+        const name = card.dataset.name;
+        const price = parseFloat(card.dataset.price);
+        const imgSrc = card.querySelector('img').src;
+        const defaultSize = card.dataset.selectedSize || 'One Size';
+
+        return `
+            <div class="wishlist-item-card">
+                <div>
+                    <img src="${imgSrc}" alt="${name}" onerror="handleImageFallback(this, '${name}')">
+                    <h4 style="margin-top: 10px;">${name}</h4>
+                    <div class="product-price" style="margin-bottom: 6px;">£${price.toFixed(2)}</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" class="btn btn-dark btn-sm" style="flex: 1;" onclick="addToCart('${name.replace(/'/g, "\\'")}', ${price}, '${defaultSize}', '${imgSrc}')">
+                        Add to Bag
+                    </button>
+                    <button type="button" class="remove-btn" onclick="toggleWishlist('${prodId}')">Remove</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    container.innerHTML = cardsHtml;
+}
+
+function toggleWishlist(productId) {
+    const user = getCurrentUser();
+    if (!user) {
+        showToast('Please sign in or create an account to save items to your wishlist.');
+        openAccountSection('profile');
+        return;
+    }
+
+    const idx = user.wishlist.indexOf(productId);
+    if (idx > -1) {
+        user.wishlist.splice(idx, 1);
+        showToast('Removed from your saved wishlist.');
+    } else {
+        user.wishlist.push(productId);
+        showToast('Saved to your account wishlist.');
+    }
+
+    saveUsersDB();
+    syncAccountUI();
+    updateLightboxWishlistButton();
+}
+
+function syncProductCardWishlistHearts() {
+    const user = getCurrentUser();
+    const savedIds = user ? user.wishlist : [];
+
+    document.querySelectorAll('.product-card').forEach(card => {
+        const id = card.dataset.id;
+        const btn = card.querySelector('.wishlist-toggle');
+        if (!btn) return;
+        const isSaved = savedIds.includes(id);
+        btn.classList.toggle('saved', isSaved);
+        btn.textContent = isSaved ? '♥' : '♡';
+    });
+}
+
+/* ==========================================================================
+   3. PRODUCT SIZES (ALL PRODUCTS EXCEPT SAREES)
+   ========================================================================== */
+function initializeProductSizes() {
+    document.querySelectorAll('#product-grid .product-card').forEach(card => {
+        const subcat = (card.dataset.subcategory || '').toLowerCase();
+        const wrap = card.querySelector('.size-selector-wrap');
+        if (!wrap) return;
+
+        // Sarees strictly have no size buttons
+        const sizeType = subcat === 'sarees' ? 'saree' : (wrap.dataset.sizeType || 'standard');
+        const config = SIZE_CONFIG[sizeType] || SIZE_CONFIG.standard;
+
+        card.dataset.selectedSize = config.defaultSize;
+
+        if (sizeType === 'saree') {
+            wrap.innerHTML = `<span class="saree-size-note">${config.label}</span>`;
+        } else {
+            const buttonsHtml = config.sizes.map(sz => `
+                <button type="button"
+                        class="size-btn ${sz === config.defaultSize ? 'selected' : ''}"
+                        onclick="selectCardSize(this, '${sz}')">${sz}</button>
+            `).join('');
+
+            wrap.innerHTML = `
+                <span class="size-label">${config.label}</span>
+                <div class="size-options">${buttonsHtml}</div>
+            `;
+        }
+    });
+}
+
+function selectCardSize(btn, size) {
+    const card = btn.closest('.product-card');
+    card.dataset.selectedSize = size;
+    card.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+}
+
+function handleImageFallback(imgElement, labelText) {
+    imgElement.onerror = null;
+    const encoded = encodeURIComponent(labelText || 'MY FASHION');
+    imgElement.src = `https://placehold.co/800x1000/f3ede2/181818?text=${encoded}`;
+}
+
+/* ==========================================================================
+   4. ENLARGED PRODUCT IMAGE LIGHTBOX / QUICK-VIEW MODAL
+   ========================================================================== */
+function openLightbox(imgWrapElement) {
+    const card = imgWrapElement.closest('.product-card');
+    if (!card) return;
+
+    activeLightboxCard = card;
+
+    const img = card.querySelector('img');
+    const name = card.dataset.name || card.querySelector('h3').innerText;
+    const price = parseFloat(card.dataset.price || 0);
+    const categoryText = card.querySelector('.product-category-tag')?.innerText || 'MY FASHION COLLECTION';
+    const subcat = (card.dataset.subcategory || '').toLowerCase();
+    const isSaree = subcat === 'sarees';
+
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox-img').alt = name;
+    document.getElementById('lightbox-category').innerText = categoryText;
+    document.getElementById('lightbox-title').innerText = name;
+    document.getElementById('lightbox-price').innerText = `£${price.toFixed(2)}`;
+
+    const sizesContainer = document.getElementById('lightbox-sizes-container');
+
+    if (isSaree) {
+        sizesContainer.innerHTML = `<span class="saree-size-note">${SIZE_CONFIG.saree.label}</span>`;
+    } else {
+        const sizeButtons = Array.from(card.querySelectorAll('.size-btn'));
+        const currentSelected = card.dataset.selectedSize;
+
+        const modalButtonsHtml = sizeButtons.map(btn => {
+            const sz = btn.innerText.trim();
+            return `<button type="button"
+                            class="size-btn ${sz === currentSelected ? 'selected' : ''}"
+                            onclick="selectLightboxSize(this, '${sz}')">${sz}</button>`;
+        }).join('');
+
+        sizesContainer.innerHTML = `
+            <span class="size-label">Select Size</span>
+            <div class="size-options">${modalButtonsHtml}</div>
+        `;
+    }
+
+    updateLightboxWishlistButton();
+    document.getElementById('product-lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function updateLightboxWishlistButton() {
+    if (!activeLightboxCard) return;
+    const btn = document.getElementById('lightbox-wishlist-btn');
+    const user = getCurrentUser();
+    const isSaved = user && user.wishlist.includes(activeLightboxCard.dataset.id);
+    btn.textContent = isSaved ? '♥ Saved' : '♡ Save';
+}
+
+function toggleWishlistFromLightbox() {
+    if (!activeLightboxCard) return;
+    toggleWishlist(activeLightboxCard.dataset.id);
+}
+
+function selectLightboxSize(btn, size) {
+    document.querySelectorAll('#lightbox-sizes-container .size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+
+    if (activeLightboxCard) {
+        activeLightboxCard.dataset.selectedSize = size;
+        activeLightboxCard.querySelectorAll('.size-btn').forEach(cardBtn => {
+            cardBtn.classList.toggle('selected', cardBtn.innerText.trim() === size);
+        });
+    }
+}
+
+function addFromLightbox() {
+    if (!activeLightboxCard) return;
+    const name = activeLightboxCard.dataset.name;
+    const price = parseFloat(activeLightboxCard.dataset.price);
+    const size = activeLightboxCard.dataset.selectedSize || 'One Size';
+    const img = activeLightboxCard.querySelector('img').src;
+    addToCart(name, price, size, img);
+    closeModal('product-lightbox');
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('open');
+    document.body.style.overflow = '';
+    if (modalId === 'product-lightbox') {
+        activeLightboxCard = null;
+    }
+}
+
+function closeModalOnBackdrop(event, modalId) {
+    if (event.target.id === modalId) {
+        closeModal(modalId);
+    }
+}
+
+/* ==========================================================================
+   5. CATEGORY & LIVE SEARCH FILTERING
+   ========================================================================== */
+function selectMainCategory(category, button) {
+    activeMainCategory = category;
+    document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+    if (button) button.classList.add('active');
+
+    const filter = document.getElementById('subcategory-filter');
+    const allLabel = category === 'western' ? 'All Western Wear' : 'All Indian Wear';
+    filter.innerHTML = `<option value="all">${allLabel}</option>`;
+    productSubcategories[category].forEach(([value, label]) => {
+        filter.innerHTML += `<option value="${value}">${label}</option>`;
+    });
+    filterProducts();
+}
+
+function filterProducts() {
+    const selected = document.getElementById('subcategory-filter').value;
+    const query = (document.getElementById('product-search')?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    document.querySelectorAll('#product-grid .product-card').forEach(card => {
+        const matchesMain = card.dataset.main === activeMainCategory;
+        const matchesSub = selected === 'all' || card.dataset.subcategory === selected;
+        const matchesSearch = !query ||
+            (card.dataset.name || '').toLowerCase().includes(query) ||
+            (card.dataset.subcategory || '').toLowerCase().includes(query);
+
+        const show = matchesMain && matchesSub && matchesSearch;
+        card.hidden = !show;
+        if (show) visibleCount++;
+    });
+
+    let emptyMessage = document.getElementById('no-products-message');
+    if (!emptyMessage) {
+        emptyMessage = document.createElement('p');
+        emptyMessage.id = 'no-products-message';
+        emptyMessage.className = 'product-note';
+        document.getElementById('product-grid').after(emptyMessage);
+    }
+    emptyMessage.textContent = visibleCount === 0
+        ? 'No garments match your current filter or search. Try clearing the search or switching categories.'
+        : '';
+    emptyMessage.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+/* ==========================================================================
+   6. SHOPPING CART, DRAWER, PROMO CODES & CHECKOUT FLOW
+   ========================================================================== */
+function saveCartState() {
+    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+    localStorage.setItem(STORAGE_KEYS.PROMO, appliedPromo);
+}
+
+function calculateTotals() {
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const discount = appliedPromo === 'WELCOME10' ? subtotal * 0.10 : 0;
+    const discountedSubtotal = Math.max(0, subtotal - discount);
+    const shipping = subtotal === 0 ? 0 : (discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE);
+    const total = discountedSubtotal + shipping;
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+    return { subtotal, discount, discountedSubtotal, shipping, total, count };
+}
+
+function addCardToCart(buttonElement) {
+    const card = buttonElement.closest('.product-card');
+    const name = card.dataset.name;
+    const price = parseFloat(card.dataset.price);
+    const size = card.dataset.selectedSize || 'One Size';
+    const img = card.querySelector('img').src;
+    addToCart(name, price, size, img);
+}
+
+function addToCart(name, price, size = 'One Size', image = '') {
+    const existing = cart.find(item => item.name === name && item.size === size);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name,
+            price: Number(price),
+            size,
+            image: image || `https://placehold.co/300x380/f3ede2/181818?text=${encodeURIComponent(name)}`,
+            quantity: 1
+        });
+    }
+
+    saveCartState();
+    updateCartUI();
+    const sizeText = size === 'One Size' ? 'One Size' : `Size ${size}`;
+    showToast(`Added "${name}" (${sizeText}) to your shopping bag.`);
+}
+
+function changeQuantityByDelta(index, delta) {
+    if (!cart[index]) return;
+    const nextQty = cart[index].quantity + delta;
+    if (nextQty <= 0) {
+        cart.splice(index, 1);
+    } else {
+        cart[index].quantity = nextQty;
+    }
+    saveCartState();
+    updateCartUI();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    saveCartState();
+    updateCartUI();
+}
+
+function applyPromoCode(inputId) {
+    const input = document.getElementById(inputId);
+    const code = (input.value || '').trim().toUpperCase();
+
+    if (code === 'WELCOME10') {
+        appliedPromo = 'WELCOME10';
+        saveCartState();
+        updateCartUI();
+        showToast('Promo code WELCOME10 applied (10% off).');
+    } else if (!code) {
+        appliedPromo = '';
+        saveCartState();
+        updateCartUI();
+    } else {
+        showToast('Invalid promo code. Try WELCOME10 for 10% off.');
+    }
+}
+
+function updateCartUI() {
+    const { subtotal, discount, discountedSubtotal, shipping, total, count } = calculateTotals();
+
+    document.getElementById('header-cart-count').textContent = count;
+    document.getElementById('drawer-cart-count').textContent = count;
+
+    // Free shipping progress bar
+    const progressPct = Math.min(100, (discountedSubtotal / FREE_SHIPPING_THRESHOLD) * 100);
+    document.getElementById('shipping-bar-fill').style.width = `${progressPct}%`;
+    const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - discountedSubtotal);
+    document.getElementById('shipping-progress-text').innerHTML = subtotal === 0
+        ? 'Complimentary UK delivery on orders over <strong>£75.00</strong>.'
+        : remaining === 0
+            ? '✦ You have unlocked <strong>Complimentary UK Delivery</strong>!'
+            : `Add <strong>£${remaining.toFixed(2)}</strong> more for complimentary UK delivery.`;
+
+    // Render Drawer Cart Items
+    const drawerContainer = document.getElementById('drawer-cart-items');
+    if (cart.length === 0) {
+        drawerContainer.innerHTML = `<div class="empty-cart">Your shopping bag is currently empty.</div>`;
+    } else {
+        drawerContainer.innerHTML = cart.map((item, idx) => `
+            <div class="drawer-cart-item">
+                <img src="${item.image}" alt="${item.name}" onerror="handleImageFallback(this, '${item.name}')">
+                <div class="drawer-item-details">
+                    <h4>${item.name}</h4>
+                    <div style="font-size: 12px; color: var(--text-muted);">
+                        ${item.size === 'One Size' ? 'One Size' : `Size: ${item.size}`} • £${item.price.toFixed(2)}
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <div class="qty-stepper">
+                            <button type="button" onclick="changeQuantityByDelta(${idx}, -1)" aria-label="Decrease quantity">−</button>
+                            <span>${item.quantity}</span>
+                            <button type="button" onclick="changeQuantityByDelta(${idx}, 1)" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button type="button" style="background:none; border:none; color:var(--danger); font-size:11px; cursor:pointer; text-decoration:underline;" onclick="removeItem(${idx})">Remove</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Drawer Summary
+    document.getElementById('drawer-subtotal').textContent = `£${subtotal.toFixed(2)}`;
+    document.getElementById('drawer-discount-row').style.display = discount > 0 ? 'flex' : 'none';
+    document.getElementById('drawer-discount').textContent = `-£${discount.toFixed(2)}`;
+    document.getElementById('drawer-shipping').textContent = subtotal === 0 ? '£0.00' : (shipping === 0 ? 'FREE' : `£${shipping.toFixed(2)}`);
+    document.getElementById('drawer-total').textContent = `£${total.toFixed(2)}`;
+
+    // Full Cart Page
+    const pageContainer = document.getElementById('cart-items');
+    const pageSummary = document.getElementById('full-cart-summary');
+
+    if (cart.length === 0) {
+        pageContainer.innerHTML = 'Your shopping bag is currently empty.';
+        pageContainer.classList.add('empty-cart');
+        pageSummary.style.display = 'none';
+    } else {
+        pageContainer.classList.remove('empty-cart');
+        pageSummary.style.display = 'block';
+
+        pageContainer.innerHTML = cart.map((item, idx) => `
+            <div class="cart-item">
+                <div class="cart-item-left">
+                    <img src="${item.image}" alt="${item.name}" onerror="handleImageFallback(this, '${item.name}')">
+                    <div>
+                        <h3 style="font-size: 22px;">${item.name} <span class="cart-size-badge">${item.size === 'One Size' ? 'One Size' : `Size: ${item.size}`}</span></h3>
+                        <p style="font-size: 12.5px; color: var(--text-muted);">£${item.price.toFixed(2)} each</p>
+                    </div>
+                </div>
+
+                <div class="qty-stepper" style="margin-top: 0;">
+                    <button type="button" onclick="changeQuantityByDelta(${idx}, -1)">−</button>
+                    <span>${item.quantity}</span>
+                    <button type="button" onclick="changeQuantityByDelta(${idx}, 1)">+</button>
+                </div>
+
+                <strong style="min-width: 74px; text-align: right;">£${(item.price * item.quantity).toFixed(2)}</strong>
+
+                <button class="remove-btn" onclick="removeItem(${idx})">Remove</button>
+            </div>
+        `).join('');
+
+        document.getElementById('page-subtotal').textContent = `£${subtotal.toFixed(2)}`;
+        document.getElementById('page-discount-row').style.display = discount > 0 ? 'flex' : 'none';
+        document.getElementById('page-discount').textContent = `-£${discount.toFixed(2)}`;
+        document.getElementById('page-shipping').textContent = shipping === 0 ? 'FREE' : `£${shipping.toFixed(2)}`;
+        document.getElementById('cart-total').textContent = `£${total.toFixed(2)}`;
+    }
+}
+
+/* ==========================================================================
+   7. INTERACTIVE CHECKOUT MODAL & ORDER RECORDING
+   ========================================================================== */
+function openCheckoutModal() {
+    if (cart.length === 0) {
+        showToast('Your shopping bag is empty. Please add a garment first.');
+        return;
+    }
+
+    closeAllDrawers();
+
+    const user = getCurrentUser();
+    if (!user) {
+        pendingCheckoutAfterAuth = true;
+        showToast('Please sign in or create an account to proceed to checkout.');
+        openAccountSection('profile');
+        return;
+    }
+
+    const { subtotal, discount, shipping, total, count } = calculateTotals();
+
+    document.getElementById('checkout-form-step').style.display = 'block';
+    document.getElementById('checkout-receipt-step').style.display = 'none';
+
+    const hint = document.getElementById('checkout-account-hint');
+    hint.innerHTML = `Signed in as <strong>${user.name}</strong> — this order will be saved to your Account Order History.`;
+    document.getElementById('chk-name').value = user.name;
+    document.getElementById('chk-email').value = user.email;
+    document.getElementById('chk-phone').value = user.phone;
+    document.getElementById('chk-address').value = user.address;
+
+    document.getElementById('chk-item-count').textContent = count;
+    document.getElementById('chk-subtotal').textContent = `£${subtotal.toFixed(2)}`;
+    document.getElementById('chk-discount-line').style.display = discount > 0 ? 'flex' : 'none';
+    document.getElementById('chk-discount').textContent = `-£${discount.toFixed(2)}`;
+    document.getElementById('chk-shipping').textContent = shipping === 0 ? 'FREE' : `£${shipping.toFixed(2)}`;
+    document.getElementById('chk-total').textContent = `£${total.toFixed(2)}`;
+
+    document.getElementById('checkout-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function submitOrder(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('chk-name').value.trim();
+    const email = document.getElementById('chk-email').value.trim();
+    const phone = document.getElementById('chk-phone').value.trim();
+    const shippingAddress = document.getElementById('chk-address').value.trim();
+    const paymentMethod = document.getElementById('chk-payment').value;
+
+    const { subtotal, discount, shipping, total } = calculateTotals();
+    const orderId = 'MF-' + Math.floor(100000 + Math.random() * 900000);
+    const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    const newOrder = {
+        id: orderId,
+        date: today,
+        status: 'Confirmed',
+        customerName: name,
+        customerEmail: email,
+        customerPhone: phone,
+        shippingAddress,
+        paymentMethod,
+        subtotal,
+        discount,
+        shipping,
+        total,
+        items: cart.map(item => ({
+            name: item.name,
+            size: item.size,
+            quantity: item.quantity,
+            price: item.price
+        }))
+    };
+
+    // Save to signed-in user's account order history
+    const user = getCurrentUser();
+    if (user) {
+        user.orders.push(newOrder);
+        saveUsersDB();
+        syncAccountUI();
+    }
+
+    // Build Email Fallback Link
+    let emailBody = `MY FASHION ORDER (${orderId})\nDate: ${today}\n\nCustomer: ${name}\nEmail: ${email}\nPhone: ${phone}\nDelivery Address: ${shippingAddress}\nPayment: ${paymentMethod}\n\nITEMS:\n`;
+    newOrder.items.forEach(it => {
+        emailBody += `- ${it.name} (${it.size}) x ${it.quantity} = £${(it.price * it.quantity).toFixed(2)}\n`;
+    });
+    emailBody += `\nTotal: £${total.toFixed(2)}`;
+
+    document.getElementById('receipt-order-id').textContent = orderId;
+    document.getElementById('receipt-summary-box').innerHTML = `
+        <p style="margin-bottom: 8px;"><strong>Recipient:</strong> ${name} (${phone})</p>
+        <p style="margin-bottom: 12px;"><strong>Delivery Address:</strong> ${shippingAddress}</p>
+        <div style="border-top: 1px solid var(--border-classic); padding-top: 10px; margin-bottom: 10px;">
+            ${newOrder.items.map(it => `<div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>${it.name} (${it.size}) × ${it.quantity}</span><span>£${(it.price * it.quantity).toFixed(2)}</span></div>`).join('')}
+        </div>
+        <div style="border-top: 1px solid var(--border-classic); padding-top: 8px; display:flex; justify-content:space-between; font-weight:600; font-size:15px;">
+            <span>Total Paid</span>
+            <span>£${total.toFixed(2)}</span>
+        </div>
+    `;
+
+    document.getElementById('receipt-email-btn').onclick = () => {
+        window.location.href = `mailto:Mohammadyasir14589@yahoo.com?subject=${encodeURIComponent('MY FASHION Order ' + orderId)}&body=${encodeURIComponent(emailBody)}`;
+    };
+
+    // Clear cart after placing order
+    cart = [];
+    appliedPromo = '';
+    saveCartState();
+    updateCartUI();
+
+    document.getElementById('checkout-form-step').style.display = 'none';
+    document.getElementById('checkout-receipt-step').style.display = 'block';
+}
+
+function viewOrdersAfterCheckout() {
+    closeModal('checkout-modal');
+    openAccountSection('orders');
+}
+
+/* ==========================================================================
+   8. NAVIGATION, DRAWERS, BOOKINGS & TOAST
+   ========================================================================== */
+function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const targetPage = document.getElementById(page);
+    if (targetPage) targetPage.classList.add('active');
+
+    document.querySelectorAll('#desktop-nav a, #mobile-nav-links a').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === page);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openMobileNav() {
+    document.getElementById('mobile-drawer').classList.add('open');
+    document.getElementById('drawer-backdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function openCartDrawer() {
+    document.getElementById('cart-drawer').classList.add('open');
+    document.getElementById('drawer-backdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeAllDrawers() {
+    document.getElementById('mobile-drawer').classList.remove('open');
+    document.getElementById('cart-drawer').classList.remove('open');
+    document.getElementById('drawer-backdrop').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast-notification');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3200);
+}
+
+function sendBooking(event) {
+    event.preventDefault();
+    const name = document.getElementById('booking-name').value;
+    const email = document.getElementById('booking-email').value;
+    const phone = document.getElementById('booking-phone').value;
+    const type = document.getElementById('booking-type').value;
+    const date = document.getElementById('booking-date').value;
+    const time = document.getElementById('booking-time').value;
+    const message = document.getElementById('booking-message').value;
+
+    const body =
+        'New Booking Request\n\n' +
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Phone: ' + phone + '\n' +
+        'Booking Type: ' + type + '\n' +
+        'Date: ' + date + '\n' +
+        'Time: ' + time + '\n' +
+        'Message: ' + message;
+
+    window.location.href =
+        'mailto:Mohammadyasir14589@yahoo.com' +
+        '?subject=' + encodeURIComponent('MY FASHION Booking Request') +
+        '&body=' + encodeURIComponent(body);
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeModal('product-lightbox');
+        closeModal('checkout-modal');
+        closeAllDrawers();
+    }
+});
+
+/* ==========================================================================
+   9. INITIALIZE STOREFRONT ON LOAD
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+    initializeProductSizes();
+    const firstCategoryButton = document.querySelector('.category-btn');
+    selectMainCategory('western', firstCategoryButton);
+    syncAccountUI();
+    updateCartUI();
+});
+</script>
+
+</body>
+</html>
